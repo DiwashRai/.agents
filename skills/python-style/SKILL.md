@@ -31,9 +31,9 @@ error fields.
 
 ## Layout
 
-**ALWAYS read [layout.md](layout.md) before creating, moving or splitting a file.** It says where
-code goes and what each file may do. In short: every file is pure (no I/O, environment, clock or
-randomness) unless `pyproject.toml` lists it as impure, and impure files stay thin.
+**ALWAYS load the `functional-core` skill before creating, moving or splitting a file.** It says
+where code goes and what each file may do. `just check` enforces part of it: every file is pure (no
+I/O, environment, clock or randomness) unless `pyproject.toml` lists it as impure.
 
 ## Workflow
 
@@ -43,6 +43,7 @@ uv run ruff format               # canonicalize the project's formatting
 uv run complexipy src            # complexity per function
 uv run just check                # format, lint, types and the layout rules
 uv run just health               # length, complexity, cohesion, fan-out and comments
+uv run just health main          # the same, starting with what changed since main
 ```
 
 `just check` and `just health` exist once the project is set up as [setup.md](setup.md) describes.
@@ -60,6 +61,9 @@ and heavy commenting. Simplify those while the code is fresh, keeping the tests 
 hill-climb the numbers: the metric points at code worth a second look, and it isn't a score to
 lower. Splitting a function or moving logic around just to shrink a metric makes the code worse.
 `uv run complexipy --help` lists the options.
+
+**Report what the change did.** Before handing work over, run `uv run just health <base>` with the
+branch the work started from, and put its "Changed since" section in the report.
 
 ## Style guidelines
 
